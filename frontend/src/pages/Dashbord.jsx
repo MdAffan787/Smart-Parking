@@ -13,19 +13,21 @@ function Dashboard() {
 
         try {
             const res = await api.get("/spot/owner");
-            console.log(res.data);
             setSpots(res.data.spots);
 
         } 
         catch (err) {
-    console.log("ERROR:", err);
+        console.log("ERROR:", err);
 
-    if (err.response) {
-        console.log("Status:", err.response.status);
-        console.log("Data:", err.response.data);
-    } else {
-        console.log("No response from server");
-    }
+        if (err.response) 
+        {
+            console.log("Status:", err.response.status);
+            console.log("Data:", err.response.data);
+        }   
+        else 
+        {
+            console.log("No response from server");
+        }
 }
 
     }
@@ -91,10 +93,16 @@ function Dashboard() {
 </Link>
 <br /><br />
 
+ <Link to="/logout">
+    <button>
+        Logout
+    </button>
+</Link>
+<br /><br />
 
 
-      <div>
-        <h2>My Parking Spots</h2>
+    <div>
+    <h2>My Parking Spots</h2>
 
 {spots.map((spot) => (
 
@@ -127,7 +135,7 @@ function Dashboard() {
     </div>
 
 ))}
-      </div>
+    </div>
     </div>
   );
 }

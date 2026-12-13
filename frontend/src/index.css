@@ -1,111 +1,363 @@
+
+/* =================================
+   SMART PARKING - GLOBAL CSS
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --navy: #0f172a;
+    --background: #f1f5f9;
+    --white: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --radius: 14px;
+    --shadow: 0 5px 20px rgba(15, 23, 42, 0.07);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+/* Global */
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
 }
 
 #root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+    min-height: 100vh;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+h1, h2, h3, h4 {
+    color: var(--navy);
+    font-weight: 700;
 }
 
 h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+    font-size: 30px;
+    margin-bottom: 25px;
 }
+
 h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+    font-size: 25px;
+    margin-bottom: 20px;
 }
+
+h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
 p {
-  margin: 0;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 8px;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+a:hover {
+    color: var(--primary-dark);
+}
+
+/* Main page containers */
+
+#root > div {
+    padding: 35px;
+}
+
+/* Buttons */
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.2);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Forms */
+
+form {
+    background: white;
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-width: 500px;
+    width: 100%;
+    margin: 20px 0;
+}
+
+label {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    background: white;
+    color: var(--text);
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+    accent-color: var(--primary);
+}
+
+input[type="checkbox"] + * {
+    display: inline;
+}
+
+/* Login and Register */
+
+form:has(input[type="email"]) {
+    max-width: 420px;
+    margin: 35px auto;
+}
+
+#root > div:has(form input[type="email"]) {
+    max-width: 550px;
+    margin: 50px auto;
+    text-align: center;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+#root > div:has(form input[type="email"]) form {
+    box-shadow: none;
+    margin: 15px auto;
+    padding: 10px;
+    text-align: left;
+}
+
+#root > div:has(form input[type="email"]) p {
+    text-align: center;
+}
+
+/* Dashboard */
+
+#root > div:has(h1) {
+    max-width: 1200px;
+    margin: auto;
+}
+
+#root > div:has(h1) > a {
+    display: inline-block;
+    margin: 5px 8px 10px 0;
+}
+
+#root > div:has(h1) > a button {
+    min-width: 170px;
+}
+
+/* Dashboard parking cards */
+
+#root > div:has(h1) > div:last-child > div {
+    background: white;
+    border: 1px solid var(--border) !important;
+    padding: 22px !important;
+    border-radius: 14px !important;
+    margin-bottom: 16px !important;
+    box-shadow: var(--shadow);
+    transition: 0.2s;
+}
+
+#root > div:has(h1) > div:last-child > div:hover {
+    transform: translateY(-3px);
+}
+
+/* Create Spot page */
+
+#root > div:has(form input[type="number"]) {
+    max-width: 1100px;
+    margin: auto;
+}
+
+#root > div:has(form input[type="number"]) form {
+    margin-left: 0;
+}
+
+/* Booking page */
+
+#root > div:has(form input[type="time"]) {
+    max-width: 600px;
+    margin: 60px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+#root > div:has(form input[type="time"]) form {
+    box-shadow: none;
+    padding: 0;
+}
+
+/* History cards */
+
+#root > div:has(h2):has(h3) > div {
+    background: white;
+    border: 1px solid var(--border) !important;
+    border-radius: 14px !important;
+    padding: 22px !important;
+    margin-bottom: 18px !important;
+    box-shadow: var(--shadow);
+}
+
+/* AI Assistant */
+
+#root > div:has(input[placeholder*="KR Market"]) {
+    max-width: 1000px;
+    margin: auto;
+}
+
+#root > div:has(input[placeholder*="KR Market"]) input {
+    max-width: 500px;
+    margin: 15px 0;
+}
+
+#root > div:has(input[placeholder*="KR Market"]) hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 25px 0;
+}
+
+#root > div:has(input[placeholder*="KR Market"]) div:has(h4) {
+    background: white;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px;
+    padding: 20px !important;
+    margin-bottom: 15px !important;
+    box-shadow: var(--shadow);
+}
+
+/* Parking Map */
+
+.leaflet-container {
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+}
+
+.leaflet-popup-content button {
+    margin-top: 10px;
+}
+
+/* Logout */
+
+#root > h2 {
+    text-align: center;
+    margin-top: 100px;
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+
+    #root > div {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    form {
+        padding: 20px;
+    }
+
+    #root > div:has(h1) > a {
+        display: block;
+        margin: 12px 0;
+    }
+
+    #root > div:has(h1) > a button {
+        width: 100%;
+    }
+
+    #root > div:has(input[placeholder*="KR Market"]) input {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .leaflet-container {
+        min-height: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #root > div:has(form input[type="email"]) {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    button {
+        padding: 11px 15px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
 }

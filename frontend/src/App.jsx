@@ -9,6 +9,7 @@ import Booking from "./pages/Booking";
 import CreateSpot from "./pages/CreateSpot";
 import History from "./pages/History";
 import AiAssistant from "./pages/AiAssistant";
+import Logout from "./pages/Logout";
 
  
  
@@ -24,6 +25,7 @@ import AiAssistant from "./pages/AiAssistant";
         <Route path="createSpot" element={<CreateSpot/>}/>
         <Route path="/history" element={<History />} />
         <Route path="/assistant" element={<AiAssistant />}/>
+        <Route path="/logout" element={<Logout />} />
 
       </Routes>)
 }

@@ -39,6 +39,6 @@ db.once("open", async () => {
 });
 
 
-app.listen(3000, (req,res)=>{
+app.listen(3000, ()=>{
 console.log("its running 3000");
 })

@@ -43,7 +43,9 @@ module.exports.logOut=async(req,res)=>{
   
     // 1. Completely delete the token cookie from the user's browser
     res.clearCookie("token");
-    return;
+    return res.status(200).json({
+  message: "Logged out successfully"
+});
 
 }
 module.exports.register=async(req,res)=>{
@@ -91,7 +93,7 @@ async function updatebooking()
 }
 module.exports.history = async (req, res) => {
     try {
-
+        updatebooking();
         const history = await bookingModel
             .find({ userId: req.userId })
             .populate("spotId")
